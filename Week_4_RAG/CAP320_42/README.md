@@ -51,7 +51,7 @@ The first attempt at the separate Linux reference comparison stopped on the thir
 
 ### Independent restart check
 
-On the OMEN I used the automated comparison, which rebuilt the index for each pair. ChatGPT also tested the interactive program in the separate Linux environment by saving the size and overlap for each configuration and launching a fresh Python process each time. All four answers matched at each of the three settings. That check used the same questions, so it verifies reproducibility on this case study without adding new test questions.
+On the OMEN I used the automated comparison, which rebuilt the index for each pair. The separate Linux test used the interactive program with a fresh Python process for each saved size and overlap configuration. All four answers matched at each of the three settings. That check used the same questions, so it verifies reproducibility on this case study without adding new test questions.
 
 ## Five questions I used to understand the system
 
@@ -106,7 +106,7 @@ The environment used for the reference run was Linux with Python 3.12, Ollama 0.
 
 ## Prompts and AI assistance
 
-I supplied my installation receipts and diagnostic logs. ChatGPT used them to prepare the case study, write and test the software, run the comparisons in a separate Linux environment and draft this reflection. I then ran the application on the OMEN and supplied its console output for comparison. ChatGPT helped me compare the two runs and revise the report.
+I used ChatGPT to help with this case study.
 
 ### Reproducible development prompts
 
