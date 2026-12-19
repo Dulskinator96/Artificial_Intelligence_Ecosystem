@@ -1,0 +1,43 @@
+The path to local inference
+
+A workstation with two storage constraints
+
+The HP OMEN 15-dc1xxx ran Windows on an Intel Core i7-9750H. The Windows volume had 3.75 GB free at the installation check. An external NTFS drive had 1,411.8 GB free. Ubuntu 24.04 was installed on the external drive under E:\WSL\Ubuntu-24.04. The project lived in the Linux home directory inside that distribution.
+
+The virtualization check
+
+Windows reported that virtualization was enabled in firmware and that Virtual Machine Platform was enabled. The running system still reported HypervisorPresent as false. After a restart the value became true and the boot configuration showed Auto. No BIOS change was needed. WSL used version 2 as its default.
+
+Separate Python and model checks
+
+The Python 3.12 virtual environment passed its package consistency check. The encoder converted two test sentences into vectors with 768 dimensions each. A FAISS exact search returned the first sentence when given its own vector. This checked indexing and lookup for a known input. It did not establish that a paraphrased question would retrieve a useful passage.
+
+What the reranker established
+
+The cross-encoder compared an artificial intelligence question with one sentence about computational models and another about freezing water. The relevant sentence scored 5.643464 and the unrelated one scored -11.176331. This ordering was correct for one pair. Neither number is a percentage, and this test alone does not establish accuracy across a longer document.
+
+The first generation request
+
+Ollama installed as a system service and detected an NVIDIA device. The Qwen3 4B download completed and passed its digest check. The local chat request still returned HTTP 500. The trace from the Python client showed the status code, while the service journal identified the operation that failed.
+
+Why the first request failed
+
+An allocation failed during model loading
+
+At 19:45:06 the service journal recorded a failed CUDA allocation of 1745.66 MiB on device zero. The model loader could not allocate the GPU buffer and the runner exited. The chat endpoint returned HTTP 500 a second later. This failure occurred while loading model weights, before an answer could be generated.
+
+The later GPU snapshot
+
+At 19:46:10 a separate measurement identified an NVIDIA GeForce GTX 1650 with 4096 MiB of dedicated memory and zero reported usage. Another reading showed 3935 MiB free. Neither measurement captured the peak allocation during loading. They cannot tell us which other allocations were active at 19:45:06 or how much memory was free at that instant.
+
+Three retries and two success criteria
+
+The diagnostic repeated the request with the original settings, a reduced context, and a CPU-only configuration. All three retries returned HTTP 200. The requested output was the single word READY. Each response contained additional text, so the exact-answer check rejected all three. A working endpoint and compliance with a requested format are separate outcomes.
+
+The final loaded model
+
+After the last retry, Ollama listed Qwen3 4B on 100% CPU with a 2048-token context window. The loaded model occupied 2.9 GB. At a later check WSL reported 5.7 GiB of total system memory and 2.4 GiB available. These figures describe a running system. They do not measure the capacity needed for a longer prompt or for all retrieval models together.
+
+A practical next test
+
+For a document question, keep the model and wording fixed while changing passage boundaries. Check where the supporting sentence ranks, whether it reaches the prompt, and whether the answer preserves the number and its unit. Asking for the exact free memory at the instant of failure should yield an admission that the record does not give that value.
